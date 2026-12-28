@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vote for your favourite coffee and watch the live leaderboard.">
+  <title>Brew Board | Coffee Rating</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Brew Board home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 9h11v5.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5V9z"></path>
+            <path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"></path>
+            <path d="M8 5.5c0-1 1-1.3 1-2.3M11.5 5.5c0-1 1-1.3 1-2.3"></path>
+          </svg>
+        </span>
+        <span>Brew Board</span>
+      </a>
+      <span class="top-note">Six coffees. One favourite.</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">The daily coffee poll</p>
+          <h1>Pick your <em>favourite</em> brew.</h1>
+          <p class="lede">Filter kaapi or a cold brew on a warm afternoon? Tap <strong>Vote</strong> as often as you like. Every click is counted on the server and the board updates right here.</p>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">
+          <span class="stamp-small">Freshly</span>
+          <span class="stamp-big">brewed</span>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2.6l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.1l-5.7 3 1.1-6.3L2.8 9.3l6.4-.9L12 2.6z"/></svg>
+        </div>
+      </section>
+
+      <section class="board" aria-labelledby="board-title">
+        <div class="board-head">
+          <div>
+            <p class="eyebrow">Live standings</p>
+            <h2 id="board-title">Today&rsquo;s leaderboard</h2>
+          </div>
+          <div class="board-stats">
+            <span><strong id="total-votes">0</strong> votes cast</span>
+            <span class="stats-sep" aria-hidden="true"></span>
+            <span id="leader-note">No votes yet</span>
+          </div>
+        </div>
+
+        <p id="message" class="message" role="alert" aria-live="polite"></p>
+
+        <div id="load-error" class="load-error" role="alert" hidden>
+          <span id="load-error-text"></span>
+          <button type="button" id="retry">Try again</button>
+        </div>
+
+        <p id="loading" class="loading">Warming up the board&hellip;</p>
+        <ol id="items" class="items" aria-live="polite"></ol>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Brew Board</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>Votes are saved in SQLite</span>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
